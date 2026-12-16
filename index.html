@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Dino Run – Classic: A minimalist monochrome 2D endless runner browser game.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Dino Run – Classic</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <!-- Top Section -->
+    <header class="top-bar" aria-label="Game header and controls">
+      <h1 class="game-title">DINO RUN</h1>
+
+      <div class="hud-right">
+        <div class="scoreboard" aria-live="off">
+          <span class="score-item best-score" title="Highest Score">
+            <span class="score-label">HI</span>
+            <span id="bestScoreValue">00000</span>
+          </span>
+          <span class="score-item current-score" title="Current Score">
+            <span id="currentScoreValue">00000</span>
+          </span>
+        </div>
+
+        <div class="top-controls">
+          <button
+            id="soundToggleBtn"
+            class="icon-btn"
+            type="button"
+            aria-label="Toggle sound effects"
+            aria-pressed="true"
+            title="Toggle Sound (M)"
+          >
+            SOUND: ON
+          </button>
+          <button
+            id="pauseToggleBtn"
+            class="icon-btn"
+            type="button"
+            aria-label="Pause or resume game"
+            title="Pause / Resume (P)"
+            disabled
+          >
+            PAUSE
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Game Section -->
+    <section class="stage-wrapper" aria-label="Game stage">
+      <div id="canvasContainer" class="canvas-container">
+        <canvas id="gameCanvas" width="800" height="260" aria-label="Dino Run game canvas"></canvas>
+
+        <!-- Start Screen Overlay (READY state) -->
+        <div id="readyOverlay" class="overlay visible" role="dialog" aria-labelledby="readyTitle">
+          <div class="overlay-card">
+            <h2 id="readyTitle" class="overlay-heading">DINO RUN</h2>
+            <p class="overlay-subtext">Jump over cactuses and dodge flying birds.</p>
+            <button id="startBtn" class="primary-btn" type="button">PLAY</button>
+            <p class="overlay-hint">Press SPACE or TAP to start</p>
+          </div>
+        </div>
+
+        <!-- Pause Screen Overlay (PAUSED state) -->
+        <div id="pauseOverlay" class="overlay" role="dialog" aria-labelledby="pauseTitle" aria-hidden="true">
+          <div class="overlay-card">
+            <h2 id="pauseTitle" class="overlay-heading">PAUSED</h2>
+            <button id="resumeBtn" class="primary-btn" type="button">RESUME</button>
+            <p class="overlay-hint">Press P or SPACE to continue</p>
+          </div>
+        </div>
+
+        <!-- Game Over Overlay (GAME_OVER state) -->
+        <div id="gameOverOverlay" class="overlay" role="dialog" aria-labelledby="gameOverTitle" aria-hidden="true">
+          <div class="overlay-card">
+            <h2 id="gameOverTitle" class="overlay-heading">GAME OVER</h2>
+            <div class="final-scores">
+              <div class="final-score-row">
+                <span>SCORE</span>
+                <strong id="finalScoreValue">00000</strong>
+              </div>
+              <div class="final-score-row">
+                <span>BEST</span>
+                <strong id="finalBestValue">00000</strong>
+              </div>
+            </div>
+            <button id="restartBtn" class="primary-btn" type="button">RESTART</button>
+            <p class="overlay-hint">Press SPACE or TAP to try again</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Touch Controls (shown on touch/small screens) -->
+      <div class="mobile-controls" aria-label="Touch controls">
+        <button id="mobileDuckBtn" class="touch-pad" type="button" aria-label="Hold to duck">
+          HOLD: DUCK
+        </button>
+        <button id="mobileJumpBtn" class="touch-pad" type="button" aria-label="Tap to jump">
+          TAP: JUMP
+        </button>
+      </div>
+    </section>
+
+    <!-- Bottom Section -->
+    <footer class="bottom-bar" aria-label="Controls reference">
+      <div class="controls-legend desktop-legend">
+        <span><kbd>SPACE</kbd> / <kbd>&uarr;</kbd>: Jump</span>
+        <span class="divider">|</span>
+        <span><kbd>&darr;</kbd>: Duck</span>
+        <span class="divider">|</span>
+        <span><kbd>P</kbd>: Pause</span>
+        <span class="divider">|</span>
+        <span><kbd>M</kbd>: Mute</span>
+      </div>
+      <div class="controls-legend mobile-legend">
+        <span>TAP: Jump</span>
+        <span class="divider">|</span>
+        <span>HOLD: Duck</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
